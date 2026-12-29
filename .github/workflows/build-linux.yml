@@ -27,34 +27,36 @@ jobs:
       - name: Install Linux packaging and headless test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y rpm xvfb libnss3 libgbm1 libgtk-3-0 libasound2t64 || sudo apt-get install -y rpm xvfb libnss3 libgbm1 libgtk-3-0 libasound2 || sudo apt-get install -y rpm xvfb
+          sudo apt-get install -y rpm xvfb desktop-file-utils libnss3 libgbm1 libgtk-3-0 libasound2t64 || sudo apt-get install -y rpm xvfb desktop-file-utils libnss3 libgbm1 libgtk-3-0 libasound2 || sudo apt-get install -y rpm xvfb
 
-      - name: Verify JS syntax
+      - name: Verify JS and shell script syntax
         run: |
           node --check main.cjs
           node --check machine.cjs
           node --check preload.cjs
           node --check activation.cjs
           node --check licence.cjs
+          node --check build/linux-after-pack.cjs
           node --check game/assets/gamepad.js
           node --check game/assets/index-BKADp_PW.js
+          bash -n play-linux.sh
+          bash -n install-linux.sh
 
-      - name: Ensure executable permissions on Linux launcher
-        run: chmod +x play-linux.sh
+      - name: Ensure executable permissions on Linux scripts
+        run: chmod +x play-linux.sh install-linux.sh
 
       - name: Build Linux packages (AppImage, tar.gz, deb, rpm)
         run: npx electron-builder --linux AppImage tar.gz deb rpm --x64 --publish never
 
       - name: List built Linux artifacts
-        run: ls -lh dist/
+        run: ls -lh dist/ dist/linux-unpacked/
 
-      - name: Smoke-test unpacked Linux Electron build under Xvfb
+      - name: Smoke-test symlinked Linux binary without --no-sandbox flag
         run: |
-          rm -rf /tmp/tekhyat-smoke
-          mkdir -p /tmp/tekhyat-smoke
-          chmod +x dist/linux-unpacked/tekhyat-n11 dist/linux-unpacked/play-linux.sh || true
-          timeout 6s xvfb-run -a dist/linux-unpacked/tekhyat-n11 --no-sandbox --disable-gpu --user-data-dir=/tmp/tekhyat-smoke || true
-          ls -la /tmp/tekhyat-smoke/logs || true
+          rm -rf /tmp/tekhyat-smoke /tmp/test-bin
+          mkdir -p /tmp/tekhyat-smoke /tmp/test-bin
+          ln -sf "$PWD/dist/linux-unpacked/tekhyat-n11" /tmp/test-bin/tekhyat-n11
+          timeout 6s xvfb-run -a /tmp/test-bin/tekhyat-n11 --disable-gpu --user-data-dir=/tmp/tekhyat-smoke || true
           cat /tmp/tekhyat-smoke/logs/tekhyat.log
           grep -q "start " /tmp/tekhyat-smoke/logs/tekhyat.log
           grep -q "licence " /tmp/tekhyat-smoke/logs/tekhyat.log
@@ -63,13 +65,13 @@ jobs:
             exit 1
           fi
 
-      - name: Smoke-test AppImage under Xvfb
+      - name: Smoke-test AppImage without --no-sandbox flag
         run: |
           APPIMG=$(ls dist/*.AppImage | head -n 1)
           chmod +x "$APPIMG"
           rm -rf /tmp/tekhyat-appimg-smoke
           mkdir -p /tmp/tekhyat-appimg-smoke
-          timeout 6s xvfb-run -a "$APPIMG" --appimage-extract-and-run --no-sandbox --disable-gpu --user-data-dir=/tmp/tekhyat-appimg-smoke || true
+          timeout 6s xvfb-run -a "$APPIMG" --appimage-extract-and-run --disable-gpu --user-data-dir=/tmp/tekhyat-appimg-smoke || true
           cat /tmp/tekhyat-appimg-smoke/logs/tekhyat.log
           grep -q "start " /tmp/tekhyat-appimg-smoke/logs/tekhyat.log
           if grep -q "ERROR SCREEN" /tmp/tekhyat-appimg-smoke/logs/tekhyat.log; then
@@ -77,8 +79,24 @@ jobs:
             exit 1
           fi
 
-      - name: Upload Linux packages to release v2-controller
+      - name: Smoke-test one-click Linux installer (install-linux.sh)
+        run: |
+          mkdir -p "$HOME/Desktop" /tmp/tekhyat-inst-smoke
+          TARPKG=$(ls dist/*.tar.gz | head -n 1)
+          bash install-linux.sh --local-archive "$TARPKG"
+          desktop-file-validate "$HOME/.local/share/applications/tekhyat-n11.desktop"
+          test -x "$HOME/.local/bin/tekhyat-n11"
+          test -f "$HOME/Desktop/Tekhyat N11.desktop"
+          timeout 6s xvfb-run -a "$HOME/.local/bin/tekhyat-n11" --disable-gpu --user-data-dir=/tmp/tekhyat-inst-smoke || true
+          cat /tmp/tekhyat-inst-smoke/logs/tekhyat.log
+          grep -q "start " /tmp/tekhyat-inst-smoke/logs/tekhyat.log
+          if grep -q "ERROR SCREEN" /tmp/tekhyat-inst-smoke/logs/tekhyat.log; then
+            echo "ERROR SCREEN detected in installed launcher!"
+            exit 1
+          fi
+
+      - name: Upload Linux packages and installer to release v2-controller
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload v2-controller dist/*.AppImage dist/*.tar.gz dist/*.deb dist/*.rpm --clobber
+          gh release upload v2-controller install-linux.sh dist/*.AppImage dist/*.tar.gz dist/*.deb dist/*.rpm --clobber

@@ -8,6 +8,7 @@
   "license": "MIT",
   "author": "TEKHYAT N11",
   "main": "main.cjs",
+  "desktopName": "tekhyat-n11.desktop",
   "private": true,
   "scripts": {
     "start": "electron .",
@@ -18,6 +19,7 @@
     "appId": "com.tekhyat.n11.controller",
     "productName": "TEKHYAT N11",
     "asar": true,
+    "afterPack": "build/linux-after-pack.cjs",
     "asarUnpack": [
       "icon.ico",
       "icon.png"
@@ -51,6 +53,7 @@
     "linux": {
       "icon": "build/icons",
       "executableName": "tekhyat-n11",
+      "syncDesktopName": true,
       "executableArgs": [
         "--no-sandbox"
       ],
