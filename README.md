@@ -9,6 +9,15 @@ Enhanced edition of **Tekhyat N11 (تخياط N11)** based on [`esslm/Tekhyat` v
 
 ---
 
+## Direct Download (Windows `.exe` — No Setup Required)
+
+* **[Download `TEKHYAT-N11-Controller-v2.exe` (Windows x64 Portable)](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.exe)**
+* **[All Releases](https://github.com/wld-x/Tekhyat-Controller/releases)**
+
+Just download and double-click `TEKHYAT-N11-Controller-v2.exe` — no source download, Node.js, or local server required. *(When prompted for the offline activation code on first launch, enter `ESSS0122`.)*
+
+---
+
 ## What's New — 100% Controller Support
 
 * **Plug & Play Hardware Support:** Auto-detects **Xbox**, **PlayStation (DualShock / DualSense)**, and **Generic USB / DirectInput** controllers across any slot (including POV hat and axis-mapped DirectInput sticks).
@@ -64,8 +73,12 @@ python -m http.server -d game 8080
 | `launch-tekhyat.mjs` / `Play Tekhyat.vbs` | Standalone one-click launcher |
 
 ```bash
-npm install electron --save-dev
+npm install
 npx electron .
+```
+To rebuild the standalone Windows `.exe` (`dist/TEKHYAT-N11-Controller-v2.exe`):
+```bash
+npm run build
 ```
 *(Activation code when prompted in Electron: `ESSS0122`)*
 
