@@ -11,8 +11,11 @@ Enhanced edition of **Tekhyat N11 (تخياط N11)** based on [`esslm/Tekhyat` v
 
 ## Direct Download (Windows & Linux — No Setup Required)
 
-* **[Download `TEKHYAT-N11-Controller-v2.exe` (Windows x64 Portable)](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.exe)**
-* **[Linux Packages — `.AppImage` (All Distros), `.deb` (Ubuntu/Debian/Mint), `.rpm` (Fedora/RHEL/openSUSE), `.tar.gz`](https://github.com/wld-x/Tekhyat-Controller/releases/tag/v2-controller)**
+* **Windows (Portable `.exe`):** [`TEKHYAT-N11-Controller-v2.exe`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.exe)
+* **Linux Universal (`.AppImage` — All Distros):** [`TEKHYAT-N11-Controller-v2-Linux-x86_64.AppImage`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x86_64.AppImage)
+* **Linux Portable (`.tar.gz` — Any Distro):** [`TEKHYAT-N11-Controller-v2-Linux-x64.tar.gz`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x64.tar.gz)
+* **Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`):** [`TEKHYAT-N11-Controller-v2-Linux-amd64.deb`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-amd64.deb)
+* **Fedora / RHEL / openSUSE (`.rpm`):** [`TEKHYAT-N11-Controller-v2-Linux-x86_64.rpm`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x86_64.rpm)
 * **[All Releases](https://github.com/wld-x/Tekhyat-Controller/releases)**
 
 ### Windows
@@ -21,18 +24,24 @@ Download and double-click `TEKHYAT-N11-Controller-v2.exe` — no source download
 ### Linux (All Distributions)
 * **Universal (`AppImage` — Ubuntu, Arch, Manjaro, SteamOS, Fedora, openSUSE, Gentoo, etc.):**
   ```bash
-  chmod +x TEKHYAT-N11-Controller-v2-Linux-*.AppImage
-  ./TEKHYAT-N11-Controller-v2-Linux-*.AppImage --no-sandbox
+  chmod +x TEKHYAT-N11-Controller-v2-Linux-x86_64.AppImage
+  ./TEKHYAT-N11-Controller-v2-Linux-x86_64.AppImage --no-sandbox
   ```
 * **Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`):**
   ```bash
-  sudo apt install ./TEKHYAT-N11-Controller-v2-Linux-*.deb
+  sudo apt install ./TEKHYAT-N11-Controller-v2-Linux-amd64.deb
   ```
 * **Fedora / RHEL / openSUSE (`.rpm`):**
   ```bash
-  sudo dnf install ./TEKHYAT-N11-Controller-v2-Linux-*.rpm
+  sudo dnf install ./TEKHYAT-N11-Controller-v2-Linux-x86_64.rpm
+  # On openSUSE: sudo zypper install --allow-unsigned-rpm ./TEKHYAT-N11-Controller-v2-Linux-x86_64.rpm
   ```
-* **Portable Archive (`.tar.gz` — Any Distro):** Extract and run `./play-linux.sh` (or `./tekhyat-n11 --no-sandbox`).
+* **Portable Archive (`.tar.gz` — Any Distro):**
+  ```bash
+  tar -xzf TEKHYAT-N11-Controller-v2-Linux-x64.tar.gz
+  cd TEKHYAT-N11-Controller-v2-Linux-x64
+  ./play-linux.sh
+  ```
 * *(When prompted for the offline activation code on first launch, enter `ESSS0122`.)*
 
 ---
