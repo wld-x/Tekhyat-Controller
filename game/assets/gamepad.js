@@ -538,6 +538,9 @@ export class GamepadEngine {
     }
     if (binding.type === 'axis') {
       const v = snap.axes[binding.index] ?? 0;
+      if (binding.rest === -1) {
+        return Math.max(0, Math.min(1, (v + 1) * 0.5));
+      }
       const d = v * binding.dir;
       return d > 0 ? d : 0;
     }
@@ -551,7 +554,11 @@ export class GamepadEngine {
   readBindingPressed(snap, binding) {
     if (!snap || !binding) return false;
     if (binding.type === 'btn') return !!snap.pressed[binding.index];
-    if (binding.type === 'axis') return (snap.axes[binding.index] ?? 0) * binding.dir > 0.45;
+    if (binding.type === 'axis') {
+      const v = snap.axes[binding.index] ?? 0;
+      if (binding.rest === -1) return (v + 1) * 0.5 > 0.4;
+      return v * binding.dir > 0.45;
+    }
     if (binding.type === 'hat') return !!decodePovHat(snap.axes[binding.index ?? 9])[binding.dir];
     return false;
   }
@@ -1710,11 +1717,15 @@ export class GamepadEngine {
       }
     }
 
-    // Check analog axes against capture-start baseline
+    // Check analog axes against capture-start baseline (supports Linux triggers resting at -1)
     for (let i = 0; i < s.axes.length; i++) {
       if (i === 9) continue;
       const base = this.remapBaselineAxes[i] ?? 0;
       const val = s.axes[i] ?? 0;
+      if (Math.abs(base + 1) < 0.2 && val - base > 0.45) {
+        this.commitRemapCapture({ type: 'axis', index: i, dir: 1, rest: -1 });
+        return;
+      }
       if (Math.abs(val - base) > 0.58 && Math.abs(val) > 0.55) {
         this.commitRemapCapture({ type: 'axis', index: i, dir: val > 0 ? 1 : -1 });
         return;

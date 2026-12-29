@@ -9,12 +9,31 @@ Enhanced edition of **Tekhyat N11 (تخياط N11)** based on [`esslm/Tekhyat` v
 
 ---
 
-## Direct Download (Windows `.exe` — No Setup Required)
+## Direct Download (Windows & Linux — No Setup Required)
 
 * **[Download `TEKHYAT-N11-Controller-v2.exe` (Windows x64 Portable)](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.exe)**
+* **[Linux Packages — `.AppImage` (All Distros), `.deb` (Ubuntu/Debian/Mint), `.rpm` (Fedora/RHEL/openSUSE), `.tar.gz`](https://github.com/wld-x/Tekhyat-Controller/releases/tag/v2-controller)**
 * **[All Releases](https://github.com/wld-x/Tekhyat-Controller/releases)**
 
-Just download and double-click `TEKHYAT-N11-Controller-v2.exe` — no source download, Node.js, or local server required. *(When prompted for the offline activation code on first launch, enter `ESSS0122`.)*
+### Windows
+Download and double-click `TEKHYAT-N11-Controller-v2.exe` — no source download, Node.js, or local server required. *(When prompted for the offline activation code on first launch, enter `ESSS0122`.)*
+
+### Linux (All Distributions)
+* **Universal (`AppImage` — Ubuntu, Arch, Manjaro, SteamOS, Fedora, openSUSE, Gentoo, etc.):**
+  ```bash
+  chmod +x TEKHYAT-N11-Controller-v2-Linux-*.AppImage
+  ./TEKHYAT-N11-Controller-v2-Linux-*.AppImage --no-sandbox
+  ```
+* **Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`):**
+  ```bash
+  sudo apt install ./TEKHYAT-N11-Controller-v2-Linux-*.deb
+  ```
+* **Fedora / RHEL / openSUSE (`.rpm`):**
+  ```bash
+  sudo dnf install ./TEKHYAT-N11-Controller-v2-Linux-*.rpm
+  ```
+* **Portable Archive (`.tar.gz` — Any Distro):** Extract and run `./play-linux.sh` (or `./tekhyat-n11 --no-sandbox`).
+* *(When prompted for the offline activation code on first launch, enter `ESSS0122`.)*
 
 ---
 
@@ -52,12 +71,12 @@ Just download and double-click `TEKHYAT-N11-Controller-v2.exe` — no source dow
 
 ## Play & Run Locally
 
-### Quick Browser / Standalone Launch (Windows)
-Run directly via Node (or double-click `Play Tekhyat.vbs`):
+### Quick Browser / Standalone Launch
+Run directly via Node (or double-click `Play Tekhyat.vbs` on Windows / run `./play-linux.sh` on Linux):
 ```bash
 node launch-tekhyat.mjs
 ```
-Or serve `game/` with any static HTTP server:
+On Linux, `./play-linux.sh` also works without Electron (falls back to Node.js or Python 3). Or serve `game/` with any static HTTP server:
 ```bash
 python -m http.server -d game 8080
 ```

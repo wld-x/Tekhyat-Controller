@@ -18,7 +18,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: t
 
 // --- the log a buyer can send: no name, no code, no folder of theirs in it
 const LOGS = path.join(app.getPath('userData'), 'logs'); const LOG = path.join(LOGS, 'tekhyat.log');
-const scrub = (s) => String(s).replace(/[A-Z]:\\Users\\[^\\/\r\n]+/gi, '~').replace(/N11T?-[0-9A-Z-]{30,}/gi, 'N11-(code)');
+const scrub = (s) => String(s).replace(/[A-Z]:\\Users\\[^\\/\r\n]+/gi, '~').replace(/\/home\/[^/\r\n]+/gi, '~').replace(/N11T?-[0-9A-Z-]{30,}/gi, 'N11-(code)');
 function log(...a) { try { fs.appendFileSync(LOG, `${new Date().toISOString()} ${scrub(a.join(' '))}\n`); } catch { /* disk full or locked: the game goes on */ } }
 try { fs.mkdirSync(LOGS, { recursive: true }); if (fs.existsSync(LOG) && fs.statSync(LOG).size > 1e6) fs.renameSync(LOG, path.join(LOGS, 'tekhyat-old.log')); } catch { /* same */ }
 
@@ -34,7 +34,7 @@ const show = (page) => { if (win && !win.isDestroyed()) void win.loadURL(page).c
 const fail = (why) => { log('ERROR SCREEN', why); reason = why; show('app://shell/error.html'); };
 
 function create() {
-  win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 480, fullscreen: true, autoHideMenuBar: true, backgroundColor: '#10181f', title: 'TEKHYAT N11', icon: path.join(__dirname, 'icon.ico'), webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged, backgroundThrottling: true, spellcheck: false } });
+  win = new BrowserWindow({ width: 1280, height: 720, minWidth: 800, minHeight: 480, fullscreen: true, autoHideMenuBar: true, backgroundColor: '#10181f', title: 'TEKHYAT N11', icon: path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: !app.isPackaged, backgroundThrottling: true, spellcheck: false } });
   const w = win.webContents;
   w.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) void shell.openExternal(url); return { action: 'deny' }; });
   w.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) e.preventDefault(); });
