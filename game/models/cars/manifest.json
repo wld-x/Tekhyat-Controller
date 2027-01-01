@@ -28,7 +28,7 @@
     "deviationFromSpecPercent": {
      "length": 0.1,
      "height": 1.2,
-     "wheelbase": -1.0
+     "wheelbase": -1
     }
    },
    "triangles": 24776,
@@ -191,7 +191,7 @@
     "wheelbase": 2.536,
     "wheelRadius": 0.3152,
     "deviationFromSpecPercent": {
-     "length": 0.0,
+     "length": 0,
      "height": -1.8,
      "wheelbase": -1.1
     }
@@ -273,7 +273,7 @@
     "wheelbase": 2.63,
     "wheelRadius": 0.3309,
     "deviationFromSpecPercent": {
-     "length": 0.0,
+     "length": 0,
      "height": 0.6,
      "wheelbase": -0.3
     }
@@ -416,6 +416,89 @@
     "black_gloss",
     "trim_tex",
     "rim_alloy"
+   ]
+  },
+  {
+   "id": "accent-mc",
+   "file": "real/accent-mc.glb",
+   "car": "Hyundai Accent MC (2006-2010), 1.6 CVVT",
+   "source": "sketchfab",
+   "sourceUrl": "https://sketchfab.com/3d-models/hyundai-accent-tagaz-2004-b00b5faebc314e54aef423e46230e963",
+   "sourceTitle": "Hyundai Accent (TaGAZ) 2004",
+   "author": "panderlaike_design",
+   "license": "CC-BY-4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "commercialUse": "yes",
+   "notes": "TagAZ-assembled Accent MC sedan. Rebuilt to game contract: +Z forward, Y=0 ground, real MC dimensions, Draco compressed, ~580k triangles, contract node/material names. MC multi-slat grille, recessed fog lamps, textured emissive head/tail lamps, high-mount stop lamp, chrome beltline, 4 door handles, wipers, antenna, fuel door, exhaust, panel seams, plate bezels, textured tyres, brake rotors/calipers, cloth seats and dashboard. Showroom/garage only (not in x traffic weights).",
+   "forward": "+Z",
+   "dimensions": {
+    "length": 4.304,
+    "width": 1.736,
+    "height": 1.571,
+    "wheelbase": 2.44,
+    "wheelRadius": 0.307
+   },
+   "triangles": 580304,
+   "fileSizeMB": 2.43,
+   "nodes": {
+    "body": "body",
+    "cabin": "cabin",
+    "wheels": [
+     "wheel_FL",
+     "wheel_FR",
+     "wheel_RL",
+     "wheel_RR"
+    ],
+    "headlights": "headlights",
+    "brakeLights": "brake_lights",
+    "plateFront": "plate_front",
+    "plateRear": "plate_rear"
+   },
+   "wheelPivots": {
+    "wheel_FL": [
+     0.649,
+     0.307,
+     1.22
+    ],
+    "wheel_FR": [
+     -0.643,
+     0.307,
+     1.22
+    ],
+    "wheel_RL": [
+     0.649,
+     0.307,
+     -1.223
+    ],
+    "wheel_RR": [
+     -0.643,
+     0.307,
+     -1.223
+    ]
+   },
+   "materials": [
+    "paint",
+    "glass_tint",
+    "black_plastic",
+    "black_gloss",
+    "chrome",
+    "headlight_emissive",
+    "lens_clear",
+    "brakelight_emissive",
+    "plate_mount",
+    "rim_alloy",
+    "tire_rubber",
+    "cloth_seat",
+    "dash_plastic",
+    "rotor_metal",
+    "caliper_metal",
+    "gauge_glow",
+    "badge_chrome",
+    "headlight_texture",
+    "lamp_corner",
+    "brakelight_texture",
+    "tail_clear",
+    "indicator_texture"
    ]
   }
  ]

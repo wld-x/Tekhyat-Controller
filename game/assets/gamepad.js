@@ -629,6 +629,10 @@ export class GamepadEngine {
       if (n) list.push(n);
     }
     if (!list.length) {
+      this.hornPressed = false;
+      this.lookBackHeld = false;
+      this.snap = null;
+      this.prevSnap = null;
       if (this.activeIndex !== -1) {
         this.activeIndex = -1;
         this.connectedId = '';
@@ -695,16 +699,19 @@ export class GamepadEngine {
     const b = this.bindings;
     const rawThrottle = this.readBindingValue(s, b.throttle);
     const rawBrake = this.readBindingValue(s, b.brake);
-    const throttle = b.throttle?.type === 'btn' && b.throttle.index >= 6
+    const shapeTrigger = (v) => (v > 0 ? Math.pow(Math.max(0, Math.min(1, v)), 1.18) : 0);
+    const rawT = b.throttle?.type === 'btn' && b.throttle.index >= 6
       ? applyTriggerDeadzone(rawThrottle)
       : b.throttle?.type === 'axis'
         ? applyDeadzone(rawThrottle, 0.08)
         : rawThrottle;
-    const brake = b.brake?.type === 'btn' && b.brake.index >= 6
+    const rawB = b.brake?.type === 'btn' && b.brake.index >= 6
       ? applyTriggerDeadzone(rawBrake)
       : b.brake?.type === 'axis'
         ? applyDeadzone(rawBrake, 0.08)
         : rawBrake;
+    const throttle = shapeTrigger(rawT);
+    const brake = shapeTrigger(rawB);
 
     let steer = 0;
     const sl = b.steerLeft;
@@ -726,6 +733,13 @@ export class GamepadEngine {
       if (dLeft || dRight) {
         steer += (dLeft - dRight) * 0.92;
       }
+    }
+
+    // High-speed steering stability damping above 120 km/h
+    const speedKmh = Math.abs(this.game?.phys?.u ?? 0) * 3.6;
+    if (speedKmh > 120) {
+      const tSpeed = Math.min(1, (speedKmh - 120) / 120);
+      steer *= 1 - tSpeed * 0.38;
     }
 
     const handbrake = this.readBindingPressed(s, b.handbrake);
@@ -836,6 +850,24 @@ export class GamepadEngine {
   tick(now, dt) {
     if (!this.snap) {
       this.updateBar('');
+      return;
+    }
+
+    // View/Select (8) + Menu/Start (9) toggles fullscreen without firing single-button actions
+    if (
+      this.snap.pressed[8] &&
+      this.snap.pressed[9] &&
+      (!this.prevSnap?.pressed[8] || !this.prevSnap?.pressed[9]) &&
+      now - (this._lastFsToggleAt || 0) > 450
+    ) {
+      this._lastFsToggleAt = now;
+      if (window.tekhyatDesktop?.fullscreen) {
+        window.tekhyatDesktop.fullscreen();
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen?.();
+      } else {
+        document.documentElement?.requestFullscreen?.();
+      }
       return;
     }
 

@@ -1,7 +1,7 @@
 {
   "name": "tekhyat-n11",
   "productName": "TEKHYAT N11",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "TEKHYAT N11 - Full Controller Edition",
   "homepage": "https://github.com/wld-x/Tekhyat-Controller",
   "repository": "https://github.com/wld-x/Tekhyat-Controller",
@@ -48,7 +48,7 @@
       ]
     },
     "portable": {
-      "artifactName": "TEKHYAT-N11-Controller-v2.exe"
+      "artifactName": "TEKHYAT-N11-Controller-v2.1.exe"
     },
     "linux": {
       "icon": "build/icons",
@@ -66,7 +66,7 @@
           "to": "play-linux.sh"
         }
       ],
-      "artifactName": "TEKHYAT-N11-Controller-v2-Linux-${arch}.${ext}",
+      "artifactName": "TEKHYAT-N11-Controller-v2.1-Linux-${arch}.${ext}",
       "target": [
         {
           "target": "AppImage",
@@ -98,13 +98,13 @@
       "appimage": "1.0.3"
     },
     "appImage": {
-      "artifactName": "TEKHYAT-N11-Controller-v2-Linux-${arch}.AppImage"
+      "artifactName": "TEKHYAT-N11-Controller-v2.1-Linux-${arch}.AppImage"
     },
     "deb": {
-      "artifactName": "TEKHYAT-N11-Controller-v2-Linux-${arch}.deb"
+      "artifactName": "TEKHYAT-N11-Controller-v2.1-Linux-${arch}.deb"
     },
     "rpm": {
-      "artifactName": "TEKHYAT-N11-Controller-v2-Linux-${arch}.rpm"
+      "artifactName": "TEKHYAT-N11-Controller-v2.1-Linux-${arch}.rpm"
     },
     "directories": {
       "output": "dist"

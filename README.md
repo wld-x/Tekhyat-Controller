@@ -12,7 +12,7 @@ Enhanced edition of **Tekhyat N11 (تخياط N11)** based on [`esslm/Tekhyat` v
 ## Direct Download (Windows & Linux — Just as Easy on Both)
 
 ### Windows (Download & Double-Click)
-* **Portable `.exe`:** [`TEKHYAT-N11-Controller-v2.exe`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.exe) — download and double-click to play immediately.
+* **Portable `.exe`:** [`TEKHYAT-N11-Controller-v2.1.exe`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.1.exe) — download and double-click to play immediately.
 
 ### Linux — Option 1: One-Line Auto-Installer (Recommended for All Distros)
 Installs automatically (no `sudo`, works on Ubuntu, Mint, Debian, Fedora, Arch, Manjaro, SteamOS, openSUSE, NixOS, etc.) and creates your **Desktop shortcut** & **Applications menu icon**:
@@ -22,17 +22,20 @@ curl -fsSL https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/
 *(No `curl`? Use `wget -qO- https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/install-linux.sh | bash`)*
 
 ### Linux — Option 2: Direct Graphical File Downloads (No Terminal Setup)
-* **Ubuntu / Debian / Linux Mint / Pop!_OS (`.deb`):** [`TEKHYAT-N11-Controller-v2-Linux-amd64.deb`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-amd64.deb) — download & double-click to install cleanly via Software Center.
-* **Fedora / RHEL / openSUSE (`.rpm`):** [`TEKHYAT-N11-Controller-v2-Linux-x86_64.rpm`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x86_64.rpm) — download & double-click to install cleanly via Software / Discover.
-* **Any Other Distro — Portable Single File (`.AppImage`):** [`TEKHYAT-N11-Controller-v2-Linux-x86_64.AppImage`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x86_64.AppImage) — download, enable *Allow executing file as program* once, and double-click to play (sandbox flag handled automatically).
-* **Portable Archive (`.tar.gz`):** [`TEKHYAT-N11-Controller-v2-Linux-x64.tar.gz`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x64.tar.gz) — extract & run `./play-linux.sh`.
+* **Ubuntu / Debian / Linux Mint / Pop!_OS (`.deb`):** [`TEKHYAT-N11-Controller-v2.1-Linux-amd64.deb`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.1-Linux-amd64.deb) — download & double-click to install cleanly via Software Center.
+* **Fedora / RHEL / openSUSE (`.rpm`):** [`TEKHYAT-N11-Controller-v2.1-Linux-x86_64.rpm`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.1-Linux-x86_64.rpm) — download & double-click to install cleanly via Software / Discover.
+* **Any Other Distro — Portable Single File (`.AppImage`):** [`TEKHYAT-N11-Controller-v2.1-Linux-x86_64.AppImage`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.1-Linux-x86_64.AppImage) — download, enable *Allow executing file as program* once, and double-click to play (sandbox flag handled automatically).
+* **Portable Archive (`.tar.gz`):** [`TEKHYAT-N11-Controller-v2.1-Linux-x64.tar.gz`](https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/TEKHYAT-N11-Controller-v2.1-Linux-x64.tar.gz) — extract & run `./play-linux.sh`.
 
 * **[All Releases](https://github.com/wld-x/Tekhyat-Controller/releases)** *(First-launch offline activation code on Windows/Linux Electron: `ESSS0122`)*
 
 ---
 
-## What's New — 100% Controller Support
+## What's New in v2.1 — Content & 100% Controller Upgrades
 
+* **New Car — Hyundai Accent MC (2006–2010, 1.6 CVVT):** Added the playable Hyundai Accent MC sedan (`accent-mc`) in the Showroom with 5 paint colors, sourced from open-source contributor [`redwanebenichou-ux/Tekhyat`](https://github.com/redwanebenichou-ux/Tekhyat).
+* **Controller Fullscreen Chord:** Press **View/Share + Menu/Start** together to toggle fullscreen anytime without reaching for the keyboard.
+* **High-Speed Steering Stability & Trigger Curve:** Smooth progressive trigger curve (`^1.18`), speed-sensitive high-speed steering damping above `120 km/h`, and disconnect input-reset safeguards so horn/look-back never stay stuck.
 * **Plug & Play Hardware Support:** Auto-detects **Xbox**, **PlayStation (DualShock / DualSense)**, and **Generic USB / DirectInput** controllers across any slot (including POV hat and axis-mapped DirectInput sticks).
 * **Full UI & Menu Navigation:** Navigate every screen with D-Pad or Left Stick (`A/✕` select, `B/○` back/resume) — Opening disclaimer, Showroom/Garage (`LB/RB` switch cars, Right Stick orbits camera, `LT/RT` zooms), Shop, Wilaya/Plates/Charms (`58 wilayas`), Klaxon recorder, Settings, Pause (including Volume slider), Crash summary, Replay, Photo Mode, Sky time picker, and 3D City Map.
 * **Dynamic Button Icons:** On-screen hints, Naftal station services, street vendors, wedding convoy prompts, and the Controls guide automatically switch between **Xbox (`A/B/X/Y`)**, **PlayStation (`✕/○/□/△`)**, and **Generic (`1/2/3/4`)** glyphs when using a controller.
@@ -59,6 +62,7 @@ curl -fsSL https://github.com/wld-x/Tekhyat-Controller/releases/latest/download/
 | **RS / R3** | Hold to Look Back | — |
 | **D-Pad ↑ / ↓** | Radio / Mute *(Wash / Coffee at Naftal)* | Navigate Up / Down |
 | **View / Share** | Open / Close 3D City Map | — |
+| **View + Menu** | Toggle Fullscreen | Toggle Fullscreen |
 | **Menu / Start** | Pause / Resume | Open Settings (Showroom) |
 
 ---
@@ -89,7 +93,7 @@ python -m http.server -d game 8080
 npm install
 npx electron .
 ```
-To rebuild the standalone Windows `.exe` (`dist/TEKHYAT-N11-Controller-v2.exe`):
+To rebuild the standalone Windows `.exe` (`dist/TEKHYAT-N11-Controller-v2.1.exe`):
 ```bash
 npm run build
 ```
@@ -100,5 +104,6 @@ npm run build
 ## Credits & Attribution
 
 * **Upstream Repository & Maintainer:** [esslm/Tekhyat](https://github.com/esslm/Tekhyat)
-* **Official Game Developer:** Full credit goes to the official developer behind [Tekhyat](https://tekhyat.pages.dev/) for the original game and experience.
+* **Official Game Developer:** Full credit goes to the official developer behind [Tekhyat](https://tekhyat.pages.dev/) / [Takhyat By Esslam](https://takhyat.pages.dev/) for the original game and experience.
+* **Hyundai Accent MC 3D Model:** [Hyundai Accent (TaGAZ) 2004](https://sketchfab.com/3d-models/b00b5faebc314e54aef423e46230e963) by `panderlaike_design` ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), integrated via [redwanebenichou-ux/Tekhyat](https://github.com/redwanebenichou-ux/Tekhyat).
 * **100% Controller Edition:** Added full Gamepad engine, UI spatial navigation, custom remapping, haptics, and standalone launcher.

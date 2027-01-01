@@ -5,7 +5,7 @@ set -euo pipefail
 # Universal one-step Linux installer (no sudo, no FUSE requirement, creates Desktop & Menu icons)
 
 REPO="wld-x/Tekhyat-Controller"
-TAR_URL="https://github.com/${REPO}/releases/latest/download/TEKHYAT-N11-Controller-v2-Linux-x64.tar.gz"
+TAR_URL="https://github.com/${REPO}/releases/latest/download/TEKHYAT-N11-Controller-v2.1-Linux-x64.tar.gz"
 ICON_URL="https://raw.githubusercontent.com/${REPO}/main/icon.png"
 
 INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/tekhyat-n11"
@@ -93,7 +93,7 @@ if [ -n "$LOCAL_ARCHIVE" ] && [ -f "$LOCAL_ARCHIVE" ]; then
   echo "Using local package: $LOCAL_ARCHIVE"
   cp "$LOCAL_ARCHIVE" "$ARCHIVE_FILE"
 else
-  echo "Downloading TEKHYAT N11 (~159 MB)..."
+  echo "Downloading TEKHYAT N11 (~166 MB)..."
   download_file "$TAR_URL" "$ARCHIVE_FILE"
 fi
 
